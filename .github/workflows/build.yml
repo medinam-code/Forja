@@ -24,10 +24,11 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Aceptar licencias del SDK
-        run: yes | sdkmanager --licenses > /dev/null || true
+      - name: Instalar plataforma Android
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-37"
 
       - name: Compilar APK de debug
         run: |
