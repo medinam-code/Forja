@@ -15,9 +15,10 @@ jobs:
           ZIP=$(ls *.zip | head -1)
           unzip -o "$ZIP" -d .
 
-      - name: Quitar firma de debug inexistente
+      - name: Ajustar proyecto para compilar
         run: |
           sed -i '/signingConfig = signingConfigs.getByName("debugConfig")/d' app/build.gradle.kts
+          sed -i 's/release(37)/release(36)/' app/build.gradle.kts
 
       - uses: actions/setup-java@v4
         with:
@@ -28,7 +29,7 @@ jobs:
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "platforms;android-37"
+          "$SDKMANAGER" "platforms;android-36"
 
       - name: Compilar APK de debug
         run: |
